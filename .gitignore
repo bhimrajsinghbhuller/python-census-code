@@ -1,0 +1,19 @@
+# program outputs, never commit
+census_match_CONFIDENTIAL_do_not_release/
+census_match_for_disclosure_review/
+census_match_paths.txt
+
+# data files
+*.xlsx
+*.xls
+*.csv
+*.dta
+*.sas7bdat
+*.parquet
+*.pkl
+*.gz
+*.zip
+
+# system files
+__pycache__/
+.DS_Store
