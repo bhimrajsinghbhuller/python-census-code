@@ -1,6 +1,6 @@
 # python-census-code
 
-Matches a list of US companies to the Census Business Register inside a Census research data center, with one click and no arguments.
+Matches a list of US companies to the Census Business Register inside a Census research data center, then pulls the matched firms' Census data. Each step is one program, run with one click and no arguments.
 
 ## What it does
 
@@ -31,6 +31,24 @@ Everything goes next to the script.
 - `census_match_paths.txt` lists the files the program used. Edit a line to fix a wrong pick, or delete the file to search again
 
 A stopped run picks up from its last checkpoint when run again.
+
+## Step 2, get the firm data
+
+`get_firm_data.py` runs after the match. Put it in the same folder as the matcher and run it the same way, with no arguments.
+
+```bash
+python get_firm_data.py
+```
+
+1. Takes the newest `best_match.csv` from the match. Grades 1 and 2 are used as they are. To keep or drop any company by hand, add a column called `use` to `best_match.csv` and write yes or no next to it
+2. Links each company to its firm in the Longitudinal Business Database through its register ids, only in the years the register saw the company (plus or minus one), then follows that firm through the years
+3. Builds a firm by year table from the Longitudinal Business Database: establishments, employment, payroll, main industry, number of states and first year, with flags for a firm number change, a jump in employment, two firms in one year and a firm shared by two companies
+4. Pulls the rows of those firms from the other project datasets it finds: the economic censuses, the annual surveys, capital spending, the Annual Business Survey, the Business Trends and Outlook Survey, the research and development surveys and the Compustat bridge. Every column is kept, and a few numbers (employment, payroll, sales, shipments, value added, capital spending and research spending) are also summed by company and year
+5. Joins it all into one panel, `firm_year_panel.csv`, one row per company and year
+
+It finds the files on its own and lists them in `firm_data_paths.txt`, which you can edit. The settings at the top set the grades used, the datasets, the years and the measure names. The measure names are guesses, so check them against each dataset's documentation. The worker files of the Longitudinal Employer-Household Dynamics are not pulled, since they are keyed by person and need a program of its own.
+
+Everything goes next to the script. `firm_data_CONFIDENTIAL_do_not_release` holds the tables, one extract per dataset and the run log, and never leaves the data center. `firm_data_for_disclosure_review` holds rounded company counts only. A stopped run picks up from its last checkpoint.
 
 ## Slides
 
