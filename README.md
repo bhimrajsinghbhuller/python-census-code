@@ -32,6 +32,10 @@ Everything goes next to the script.
 
 A stopped run picks up from its last checkpoint when run again.
 
+## Slides
+
+`slides/census_matching_method.pdf` is a three slide deck on the method, how each step works and one company traced from start to finish. `slides/speaker_notes.md` holds the notes for each slide.
+
 ## Data
 
 No data is in this repository. The company workbook and all Census files stay out of it, and `.gitignore` blocks the output folders and common data file types.
